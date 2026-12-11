@@ -49,7 +49,7 @@ services:
         condition: service_healthy
 
   ollama:
-    image: ollama/ollama:latest
+    image: ollama/ollama@sha256:d7edb5650ebf7affccf385e66c64dd65c73bb4d49b8d56f9d1250f5873ffcc06
     profiles: ["ai"]
     ports:
       - "127.0.0.1:11438:11434"
