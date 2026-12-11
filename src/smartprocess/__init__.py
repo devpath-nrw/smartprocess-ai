@@ -1,0 +1,1 @@
+"""SmartProcess AI application package."""

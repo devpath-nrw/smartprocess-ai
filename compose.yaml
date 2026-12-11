@@ -1,0 +1,61 @@
+name: smartprocess-ai
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: smartprocess
+      POSTGRES_USER: smartprocess
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/init_env.py first}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:55439:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartprocess -d smartprocess"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: .
+    image: smartprocess-ai:local
+    environment:
+      DATABASE_URL: postgresql+psycopg://smartprocess:${POSTGRES_PASSWORD}@db:5432/smartprocess
+      PROVIDER: ${PROVIDER:-rules}
+      OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:1.5b}
+    command: ["sh", "-c", "alembic upgrade head && exec uvicorn smartprocess.main:app --host 0.0.0.0 --port 8000"]
+    ports:
+      - "127.0.0.1:8017:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2).close()"]
+      interval: 4s
+      timeout: 3s
+      retries: 15
+
+  ui:
+    image: smartprocess-ai:local
+    environment:
+      API_URL: http://api:8000
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+    command: ["streamlit", "run", "ui/app.py", "--server.address=0.0.0.0"]
+    ports:
+      - "127.0.0.1:8517:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ai"]
+    ports:
+      - "127.0.0.1:11438:11434"
+    volumes:
+      - models:/root/.ollama
+
+volumes:
+  pgdata:
+  models:
