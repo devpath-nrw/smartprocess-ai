@@ -1,0 +1,4 @@
+Servicehandbuch des fiktiven Stadtwerks Morgenfeld
+Bei einer Abschlagskorrektur prüft das Abrechnungsteam die Vertragsnummer und den letzten bestätigten Zählerstand.
+Einen Lieferverzug meldet die Disposition unter Angabe der synthetischen Sendungsreferenz.
+Im IT-Service wird ein Passwortreset nach bestätigter Identitätsprüfung durch den Servicedesk durchgeführt.

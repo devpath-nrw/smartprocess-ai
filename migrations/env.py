@@ -1,5 +1,6 @@
 from alembic import context
 
+from smartprocess import knowledge, models  # Register tables for autogeneration.
 from smartprocess.db import Base, get_engine
 
 with get_engine().connect() as connection:

@@ -1,0 +1,140 @@
+{
+  "energy": {
+    "label": "Energieversorgung",
+    "routes": {
+      "Abrechnung": [
+        "Abrechnung",
+        "rechnung",
+        "abschlag",
+        "abbuchung"
+      ],
+      "Zählerstand": [
+        "Messwesen",
+        "zählerstand",
+        "ablesetermin"
+      ],
+      "Vertrag": [
+        "Vertragsservice",
+        "vertrag",
+        "umzug",
+        "tarif"
+      ],
+      "Störung": [
+        "Netzbetrieb",
+        "stromausfall",
+        "netzstörung"
+      ]
+    }
+  },
+  "industry": {
+    "label": "Industrie",
+    "routes": {
+      "Qualitätsmangel": [
+        "Qualitätssicherung",
+        "mangel",
+        "toleranz",
+        "ausschuss"
+      ],
+      "Wartung": [
+        "Instandhaltung",
+        "wartung",
+        "reparatur",
+        "maschinenausfall"
+      ],
+      "Beschaffung": [
+        "Einkauf",
+        "beschaffung",
+        "bestellung",
+        "materialbedarf"
+      ]
+    }
+  },
+  "logistics": {
+    "label": "Logistik",
+    "routes": {
+      "Lieferstatus": [
+        "Disposition",
+        "lieferstatus",
+        "verspätung",
+        "sendungsverfolgung"
+      ],
+      "Transportschaden": [
+        "Reklamation",
+        "schaden",
+        "beschädigt"
+      ],
+      "Abholung": [
+        "Transportplanung",
+        "abholung",
+        "abholtermin"
+      ]
+    }
+  },
+  "administration": {
+    "label": "Verwaltung",
+    "routes": {
+      "Antragsstatus": [
+        "Sachbearbeitung",
+        "antrag",
+        "bearbeitungsstand",
+        "bescheid"
+      ],
+      "Termin": [
+        "Bürgerservice",
+        "termin",
+        "sprechstunde"
+      ],
+      "Gebühr": [
+        "Kasse",
+        "gebühr",
+        "zahlung"
+      ]
+    }
+  },
+  "service": {
+    "label": "Kundenservice",
+    "routes": {
+      "Reklamation": [
+        "Beschwerdemanagement",
+        "reklamation",
+        "beschwerde",
+        "mangel"
+      ],
+      "Rückgabe": [
+        "Retourenservice",
+        "rückgabe",
+        "retoure",
+        "rücksendung"
+      ],
+      "Produktfrage": [
+        "Produktberatung",
+        "beratung",
+        "produktfrage",
+        "kompatibilität"
+      ]
+    }
+  },
+  "it": {
+    "label": "IT-Support",
+    "routes": {
+      "Zugriff": [
+        "Identitätsverwaltung",
+        "passwort",
+        "anmeldung",
+        "zugang"
+      ],
+      "Störung": [
+        "IT-Betrieb",
+        "ausfall",
+        "störung",
+        "fehler"
+      ],
+      "Hardware": [
+        "Arbeitsplatzservice",
+        "notebook",
+        "monitor",
+        "hardware"
+      ]
+    }
+  }
+}
