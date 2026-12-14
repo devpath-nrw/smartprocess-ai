@@ -6,7 +6,7 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-REST-047568?logo=fastapi&logoColor=white)
 ![PostgreSQL 15](https://img.shields.io/badge/PostgreSQL-15-336791?logo=postgresql&logoColor=white)
 ![Ollama mit Qwen](https://img.shields.io/badge/Ollama-Qwen2.5-183B40?logo=ollama&logoColor=white)
-[![GitHub Actions](\https://github.com/devpath-nrw/smartprocess-ai/actions/workflows/ci.yml/badge.svg?branch=main)](\https://github.com/devpath-nrw/smartprocess-ai/actions/workflows/ci.yml)
+[![GitHub Actions](https://github.com/devpath-nrw/smartprocess-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/devpath-nrw/smartprocess-ai/actions/workflows/ci.yml)
 [![58 Tests lokal bestanden](https://img.shields.io/badge/pytest-58_lokal_bestanden-087864?logo=pytest&logoColor=white)](docs/TESTS.md)
 
 Ein Kunde meldet eine doppelte Abbuchung. SmartProcess AI erkennt die Vertragsreferenz, ordnet den Vorgang der Abrechnung zu und schlägt eine Rückfrage zu Buchungstagen und Beträgen vor. Eine Fachkraft bearbeitet den Entwurf und entscheidet über die Freigabe. Die Entscheidung bleibt im Vorgang nachvollziehbar.
@@ -109,7 +109,7 @@ Die [extraktive RAG-Pipeline](src/smartprocess/knowledge.py) sucht per deutscher
 
 Am 14. Dezember 2026 bestanden **58 unterschiedliche Pytest-Fälle**. Der Standardlauf deckte 53 Fälle ab. Die fünf optionalen Fälle mit echtem Modell oder Edge bestanden im separaten Lauf. Zusätzlich durchlief Edge den Geschäftsprozess und prüfte sechs Ansichten in sieben Fensterbreiten.
 
-Im [ersten GitHub-Actions-Lauf](\https://github.com/devpath-nrw/smartprocess-ai/actions/runs/49280043057) auf Linux mit Python 3.14.7 bestanden **53 Tests**. Der Runner übersprang fünf optionale Fälle, davon vier mit Ollama und einen mit Edge. Der Workflow läuft bei Push und Pull Request.
+Im [ersten GitHub-Actions-Lauf](https://github.com/devpath-nrw/smartprocess-ai/actions/runs/49280043057) auf Linux mit Python 3.14.7 bestanden **53 Tests**. Der Runner übersprang fünf optionale Fälle, davon vier mit Ollama und einen mit Edge. Der Workflow läuft bei Push und Pull Request.
 
 [Prüfprotokoll und Testbefehle](docs/TESTS.md) · [Quellcode der Tests](tests/) · [Technische Lernnotizen](docs/learning/README.md)
 
