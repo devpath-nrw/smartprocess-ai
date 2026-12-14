@@ -12,3 +12,20 @@ dist/
 .local/
 .idea/
 .vscode/
+
+# Local credentials, test artifacts and raw browser recordings
+.streamlit/secrets.toml
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+*.webm
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db
