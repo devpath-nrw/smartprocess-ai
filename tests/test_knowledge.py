@@ -98,30 +98,65 @@ def ollama_answer():
     return answer_from_sources("Welche Frist gilt?", [SOURCE], "ollama", "http://localhost:11434", "demo")
 
 
-@pytest.mark.parametrize("evidence", [
-    [{"source_id": 41, "quote": SOURCE.text}],
-    [{"source_id": 42, "quote": "Die Frist beträgt einen Tag."}],
-    [{"source_id": 42, "quote": SOURCE.text, "answer": "erfunden"}],
-    [{"source_id": "42", "quote": SOURCE.text}],
+@pytest.mark.parametrize("selection", [
+    {"selection": 2}, {"selection": -1}, {"selection": "1"}, {"selection": 1, "answer": "erfunden"},
 ])
-def test_unsupported_model_citation_rejected(evidence):
+def test_unsupported_model_citation_rejected(selection):
     with patch("smartprocess.knowledge.httpx.post") as post:
-        post.return_value.json.return_value = {"message": {"content": json.dumps({"evidence": evidence})}}
+        post.return_value.json.return_value = {"message": {"content": json.dumps(selection)}}
         with pytest.raises(KnowledgeModelError):
             ollama_answer()
 
 
 def test_model_supported_quote():
     with patch("smartprocess.knowledge.httpx.post") as post:
-        post.return_value.json.return_value = {
-            "message": {"content": json.dumps({"evidence": [{"source_id": 42, "quote": SOURCE.text}]})}
-        }
+        post.return_value.json.return_value = {"message": {"content": '{"selection":1}'}}
         result = ollama_answer()
         assert result.mode == "ollama" and result.sources == [SOURCE]
-        assert result.answer == f"[42] {SOURCE.text}"
+        assert result.answer == SOURCE.text
+
+
+def test_model_abstains_on_insufficient_evidence():
+    with patch("smartprocess.knowledge.httpx.post") as post:
+        post.return_value.json.return_value = {"message": {"content": '{"selection":0}'}}
+        assert ollama_answer().mode == "no_match"
 
 
 def test_unavailable_model():
     with patch("smartprocess.knowledge.httpx.post", side_effect=httpx.ConnectError("offline")):
         with pytest.raises(KnowledgeUnavailable):
             ollama_answer()
+
+@pytest.mark.parametrize("provider", ["rules", "ollama"])
+def test_question_in_source_is_not_the_answer(provider):
+    question = "Welche Prüffrist gilt?"
+    fact = "Die Prüffrist beträgt sieben Werktage."
+    source = SOURCE.model_copy(update={"text": f"{question} {fact} Ein anderer Prozess dauert länger."})
+    with patch("smartprocess.knowledge.httpx.post") as post:
+        post.return_value.json.return_value = {"message": {"content": '{"selection":1}'}}
+        answer = answer_from_sources(question, [source], provider, "http://localhost", "demo")
+    assert answer.answer == fact
+    assert [(s.filename, s.locator) for s in answer.sources] == [("guide.txt", "Zeile 1")]
+
+
+@pytest.mark.parametrize("provider", ["rules", "ollama"])
+def test_question_without_an_answer_in_source(provider):
+    question = "Welche Prüffrist gilt?"
+    source = SOURCE.model_copy(update={"text": question})
+    with patch("smartprocess.knowledge.httpx.post") as post:
+        post.return_value.json.return_value = {"message": {"content": '{"selection":1}'}}
+        answer = answer_from_sources(question, [source], provider, "http://localhost", "demo")
+    assert answer.mode == "no_match"
+    assert answer.sources == []
+
+
+def test_partial_topic_match_does_not_answer_cost_question():
+    answer = answer_from_sources("Welche Kosten hat die Frist?", [SOURCE], "rules", "", "")
+    assert answer.mode == "no_match"
+
+def test_duration_question_needs_temporal_evidence():
+    question = "Wie lange dauert die Prüfung?"
+    intro = SOURCE.model_copy(update={"text": "Die Prüfung erfolgt intern."})
+    timing = SOURCE.model_copy(update={"text": "Die Prüfung dauert sieben Werktage."})
+    assert answer_from_sources(question, [intro], "rules", "", "").mode == "no_match"
+    assert answer_from_sources(question, [intro, timing], "rules", "", "").answer == timing.text
