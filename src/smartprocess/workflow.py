@@ -105,7 +105,9 @@ def analyze_inquiry(session: Session, inquiry_id: int, version: int, settings: S
                   {**analysis.model_dump(), "provider": settings.provider,
                    "department": profile.categories[analysis.category], "analysis_error": None,
                    "status": "pending_review"},
-                  "analyzed", settings.provider, "Analysevorschlag gespeichert.")
+                  "analyzed_with_template" if analysis.used_reply_fallback else "analyzed",
+                  settings.provider, "Ungeeignete Modellauswahl. Regelbasierte Antwortvorlage verwendet."
+                  if analysis.used_reply_fallback else "Analysevorschlag gespeichert.")
 
 
 def create_inquiry(session: Session, request: NewInquiry, settings: Settings) -> Inquiry:

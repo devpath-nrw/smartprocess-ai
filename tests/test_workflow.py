@@ -22,7 +22,11 @@ def test_rule_routing(sector: str, subject: str, category: str) -> None:
     result = RuleProvider().analyze(profiles()[sector], subject, "Referenz AB-4321.")
     assert result.category == category
     assert result.reference in (subject + " Referenz AB-4321.")
-    assert profiles()[sector].categories[category] in result.draft
+    assert result.draft.startswith("Guten Tag,")
+    if category == "Sonstiges":
+        assert "Worum geht es" in result.draft
+    else:
+        assert profiles()[sector].categories[category] in result.draft
 
 
 def new_case(client: TestClient) -> dict:
@@ -84,8 +88,8 @@ def test_reanalysis_and_validation(client: TestClient) -> None:
 
 @pytest.mark.parametrize("output", [
     "invalid json", "[]",
-    json.dumps({"category": "Unbekannt", "reference": None, "draft": "Hallo"}),
-    json.dumps({"category": "Vertrag", "reference": "NICHT-457", "draft": "Hallo"}),
+    json.dumps({"category": "Unbekannt", "reference": None, "reply_action": "clarify_request"}),
+    json.dumps({"category": "Vertrag", "reference": "NICHT-457", "reply_action": "request_details"}),
     json.dumps({"category": "Vertrag", "reference": None, "draft": "   "}),
 ])
 def test_invalid_model_output(monkeypatch: pytest.MonkeyPatch, output: str) -> None:
@@ -116,3 +120,29 @@ def test_database_text_rejects_nul_before_persistence(client: TestClient) -> Non
     response = client.post("/inquiries", json={"profile_id": "energy", "subject": "Abschlag",
                                                "message": "Test\x00nachricht"})
     assert response.status_code == 422
+
+@pytest.mark.parametrize("action", ["Ich habe doppelt bezahlt.", "Wir erstatten morgen.", "clarify_billing"])
+def test_unsuitable_reply_selection_keeps_analysis_and_discloses_fallback(client, monkeypatch, action):
+    from smartprocess.main import app
+
+    settings = get_settings().model_copy(update={"provider": "ollama"})
+    app.dependency_overrides[get_settings] = lambda: settings
+
+    def respond(url, **kwargs):
+        decision = {"category": "Abrechnung", "reference": "DEMO-2026", "reply_action": action}
+        return httpx.Response(200, request=httpx.Request("POST", url),
+                              json={"message": {"content": json.dumps(decision)}})
+
+    monkeypatch.setattr(httpx, "post", respond)
+    try:
+        response = client.post("/inquiries", json={"profile_id": "energy", "subject": "Doppelte Zahlung",
+                               "message": "Ich habe den Abschlag für DEMO-2026 doppelt bezahlt."})
+    finally:
+        app.dependency_overrides.pop(get_settings, None)
+    assert response.status_code == 201
+    case = response.json()
+    assert (case["category"], case["department"], case["reference"]) == ("Abrechnung", "Abrechnung", "DEMO-2026")
+    assert case["provider"] == "ollama" and case["status"] == "pending_review"
+    assert case["history"][-1]["action"] == "analyzed_with_template"
+    assert "Antwortvorlage" in case["history"][-1]["note"]
+    assert "Buchungstage und Beträge" in case["draft"] and action not in case["draft"]
