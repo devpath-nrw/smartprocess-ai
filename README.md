@@ -6,16 +6,16 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-REST-047568?logo=fastapi&logoColor=white)
 ![PostgreSQL 15](https://img.shields.io/badge/PostgreSQL-15-336791?logo=postgresql&logoColor=white)
 ![Ollama mit Qwen](https://img.shields.io/badge/Ollama-Qwen2.5-183B40?logo=ollama&logoColor=white)
-[![CI konfiguriert](https://img.shields.io/badge/GitHub_Actions-konfiguriert-425766?logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
+[![GitHub Actions](\https://github.com/devpath-nrw/smartprocess-ai/actions/workflows/ci.yml/badge.svg?branch=main)](\https://github.com/devpath-nrw/smartprocess-ai/actions/workflows/ci.yml)
 [![58 Tests lokal bestanden](https://img.shields.io/badge/pytest-58_lokal_bestanden-087864?logo=pytest&logoColor=white)](docs/TESTS.md)
 
 Ein Kunde meldet eine doppelte Abbuchung. SmartProcess AI erkennt die Vertragsreferenz, ordnet den Vorgang der Abrechnung zu und schlägt eine Rückfrage zu Buchungstagen und Beträgen vor. Eine Fachkraft bearbeitet den Entwurf und entscheidet über die Freigabe. Die Entscheidung bleibt im Vorgang nachvollziehbar.
 
 Die deutschsprachige Anwendung läuft lokal mit **Regeln oder einem Sprachmodell**. Beide Betriebsarten kommen ohne kostenpflichtigen API-Schlüssel aus.
 
-**[Demo ansehen · 80 s · MP4 ohne Ton](docs/media/smartprocess-ai.mp4)** &nbsp;·&nbsp; [Lokal starten](#schnellstart) &nbsp;·&nbsp; [Architektur](#architektur) &nbsp;·&nbsp; [Tests](#tests)
+**[Demo herunterladen · 80 s · MP4 ohne Ton](docs/media/smartprocess-ai.mp4?raw=true)** &nbsp;·&nbsp; [Lokal starten](#schnellstart) &nbsp;·&nbsp; [Architektur](#architektur) &nbsp;·&nbsp; [Tests](#tests)
 
-[![18 Sekunden aus der Edge-Demo mit Anfrage, Prüfung, Freigabe und Quellenansicht](docs/media/workflow.gif)](docs/media/smartprocess-ai.mp4)
+[![18 Sekunden aus der Edge-Demo mit Anfrage, Prüfung, Freigabe und Quellenansicht](docs/media/workflow.gif)](docs/media/smartprocess-ai.mp4?raw=true)
 
 Die Aufnahme zeigt den tatsächlich ausgeführten Fall `DEMO-2026` mit Qwen und synthetischen Daten. Wartezeiten sind gekürzt. Im Video beginnt die Analyse bei etwa 00:17, die Freigabe bei 00:44 und die Wissenssuche bei 00:58.
 
@@ -109,7 +109,7 @@ Die [extraktive RAG-Pipeline](src/smartprocess/knowledge.py) sucht per deutscher
 
 Am 14. Dezember 2026 bestanden **58 unterschiedliche Pytest-Fälle**. Der Standardlauf deckte 53 Fälle ab. Die fünf optionalen Fälle mit echtem Modell oder Edge bestanden im separaten Lauf. Zusätzlich durchlief Edge den Geschäftsprozess und prüfte sechs Ansichten in sieben Fensterbreiten.
 
-Der [CI-Workflow](.github/workflows/ci.yml) führt die Standardtests bei Push und Pull Request aus. Die Schritte wurden lokal unter Windows und in einem Linux-Container geprüft. Das Testbadge dokumentiert den lokalen Stand. Einen gehosteten CI-Lauf gab es vor der Veröffentlichung noch nicht.
+Im [ersten GitHub-Actions-Lauf](\https://github.com/devpath-nrw/smartprocess-ai/actions/runs/49280043057) auf Linux mit Python 3.14.7 bestanden **53 Tests**. Der Runner übersprang fünf optionale Fälle, davon vier mit Ollama und einen mit Edge. Der Workflow läuft bei Push und Pull Request.
 
 [Prüfprotokoll und Testbefehle](docs/TESTS.md) · [Quellcode der Tests](tests/) · [Technische Lernnotizen](docs/learning/README.md)
 

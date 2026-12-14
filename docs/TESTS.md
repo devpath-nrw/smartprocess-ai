@@ -9,6 +9,7 @@ Stand 14. Dezember 2026 · Python 3.14.7 · PostgreSQL 15 · Microsoft Edge 159 
 | Standardlauf auf Windows | 53 bestanden, 5 optionale Fälle übersprungen |
 | Modell- und Browserlauf | 7 bestanden. Enthält die 5 optionalen Fälle und 2 wiederholte Regelfälle |
 | Eigenständige Installation | Frische Arbeitskopie mit `uv sync --locked` und leerer temporärer PostgreSQL-Datenbank. Migration, Schemaabgleich und 53 Standardtests bestanden |
+| [Erster GitHub-Actions-Lauf](\https://github.com/devpath-nrw/smartprocess-ai/actions/runs/49280043057) | Linux mit Python 3.14.7. Migration und Schemaabgleich erfolgreich. 53 Tests bestanden, vier Ollama-Tests und ein Edge-Test übersprungen |
 | Linux-Container | Die vier uv-Befehle aus dem [Workflow](../.github/workflows/ci.yml) bestanden mit einer weiteren frischen Datenbank und schreibgeschützt eingebundenen Tests |
 | Schnellstart im Regelmodus | Acht Beispiele geladen. Die Beispielfrage zum Servicehandbuch lieferte den Satz aus Zeile 2. |
 | End-to-End in Edge | Anfrage erfasst, Validierung ausgelöst, erneut analysiert, zur Überarbeitung zurückgegeben, freigegeben, gefiltert und wieder geöffnet. TXT hochgeladen, Frage gestellt und Fundstelle geöffnet |
@@ -16,7 +17,7 @@ Stand 14. Dezember 2026 · Python 3.14.7 · PostgreSQL 15 · Microsoft Edge 159 
 | Medien | Edge konnte das 80-sekündige H.264-Video an sieben Positionen dekodieren. Keine Audiospur. Das GIF umfasst 144 Frames und läuft 18,01 Sekunden |
 | Abhängigkeiten | `uv lock --check --offline` und `uv pip check` bestanden. `uv audit --locked` meldete zum Prüfzeitpunkt für 56 Pakete keine bekannten Schwachstellen |
 
-Die Summe beträgt **58 verschiedene Pytest-Fälle**. Die weiteren Läufe wiederholen Teile der Suite. Starlette meldete beim TestClient eine Deprecation-Warnung zur Verwendung von HTTPX. Der lokale Nachvollzug der CI-Schritte deckt die GitHub-Runner-Umgebung und die GitHub-Actions-Dienste selbst nicht ab.
+Die Summe beträgt **58 verschiedene Pytest-Fälle**. Die weiteren Läufe wiederholen Teile der Suite. Starlette meldete beim TestClient eine Deprecation-Warnung zur Verwendung von HTTPX.
 
 ## Standardtests
 
